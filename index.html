@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophie's GCSE Study Hub — Grade 9 · May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--sf:#fff;--s2:#f4f2ed;--bd:#e8e4dc;
+  --tx:#1a1814;--mu:#6b6760;--hi:#a09c96;
+  --bio:#1D9E75;--bio-bg:#edfaf4;--bio-t:#085041;
+  --chem:#7F77DD;--chem-bg:#f0efff;--chem-t:#3C3489;
+  --phys:#3B8BD4;--phys-bg:#ebf4fd;--phys-t:#0C447C;
+  --eng:#C2456E;--eng-bg:#fdf0f5;--eng-t:#72243E;
+  --span:#D85A30;--span-bg:#fdf1ec;--span-t:#712B13;
+  --math:#639922;--math-bg:#f1f9e6;--math-t:#27500A;
+  --hum:#BA7517;--hum-bg:#fdf5e6;--hum-t:#633806;
+  --pp:#888780;--pp-bg:#f4f3f1;--pp-t:#444441;
+  --ac:#D85A30;--r:10px;--rl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.6;}
+a{color:var(--phys-t);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* HEADER */
+.hdr{background:var(--tx);color:#fff;padding:22px 28px 0;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.hdr-t{font-family:'DM Serif Display',serif;font-size:28px;line-height:1;}
+.hdr-s{font-size:11px;opacity:.45;margin-top:4px;letter-spacing:.05em;}
+.hdr-stats{display:flex;gap:18px;padding-bottom:4px;}
+.hs{text-align:right;}
+.hs-n{font-family:'DM Serif Display',serif;font-size:24px;color:var(--ac);line-height:1;}
+.hs-l{font-size:10px;opacity:.4;letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+.prog-wrap{background:var(--tx);padding:10px 28px 14px;}
+.prog-track{height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--ac);border-radius:2px;transition:width .4s;}
+
+/* NAV */
+.nav{display:flex;gap:3px;padding:12px 28px;border-bottom:1px solid var(--bd);background:var(--sf);overflow-x:auto;}
+.nb{padding:7px 15px;border-radius:20px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;background:transparent;color:var(--mu);transition:all .15s;white-space:nowrap;}
+.nb.active{background:var(--tx);color:#fff;}
+.nb:hover:not(.active){background:var(--s2);color:var(--tx);}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:22px 20px 60px;}
+.panel{display:none;}.panel.active{display:block;}
+.sh{margin-bottom:16px;}.sh h2{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:3px;}.sh p{font-size:13px;color:var(--mu);}
+
+/* TIMETABLE */
+.wk-nav{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.wa{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--sf);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .12s;}
+.wa:hover{background:var(--tx);color:#fff;}
+.wk-lbl{font-family:'DM Serif Display',serif;font-size:18px;flex:1;}
+.pbadge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+.ph1{background:var(--bio-bg);color:var(--bio-t);}
+.ph2{background:var(--chem-bg);color:var(--chem-t);}
+.ph3{background:var(--hum-bg);color:var(--hum-t);}
+.fstrip{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.ftag{font-size:11px;padding:3px 8px;border-radius:5px;background:var(--s2);color:var(--mu);border:1px solid var(--bd);}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:7px;}
+.dcol{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:10px 8px;}
+.dh{font-size:12px;font-weight:600;margin-bottom:1px;}
+.dd{font-size:10px;color:var(--hi);margin-bottom:7px;}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px;}
+.wcol{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:10px 12px;}
+.srow{display:flex;align-items:flex-start;gap:5px;margin-bottom:3px;}
+.sess{flex:1;font-size:11px;font-weight:500;padding:4px 6px;border-radius:5px;line-height:1.3;}
+.s-bio{background:var(--bio-bg);color:var(--bio-t);}
+.s-chem{background:var(--chem-bg);color:var(--chem-t);}
+.s-phys{background:var(--phys-bg);color:var(--phys-t);}
+.s-eng{background:var(--eng-bg);color:var(--eng-t);}
+.s-span{background:var(--span-bg);color:var(--span-t);}
+.s-math{background:var(--math-bg);color:var(--math-t);}
+.s-hum{background:var(--hum-bg);color:var(--hum-t);}
+.s-pp{background:var(--pp-bg);color:var(--pp-t);border:1px solid var(--bd);}
+.s-rest{background:var(--bg);color:var(--hi);font-style:italic;border:1px solid var(--bd);}
+.tick{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--bd);background:transparent;cursor:pointer;flex-shrink:0;transition:all .15s;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.tick.done{background:var(--bio);border-color:var(--bio);}
+.tick.done::after{content:'';width:4px;height:7px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px);display:block;}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;}
+.leg{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mu);}
+.ld{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+
+/* GRADE TRACKER */
+.gt-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin-bottom:18px;}
+.gt-stat{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:11px 13px;}
+.gt-n{font-family:'DM Serif Display',serif;font-size:26px;line-height:1;margin-bottom:2px;}
+.gt-l{font-size:10px;color:var(--hi);text-transform:uppercase;letter-spacing:.05em;}
+.grd{padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;display:inline-block;margin-top:3px;}
+.g9{background:#d1fae5;color:#065f46;}.g8{background:#dbeafe;color:#1e40af;}.g7{background:#ede9fe;color:#5b21b6;}
+.g6{background:#fef3c7;color:#92400e;}.g5{background:#fef9c3;color:#713f12;}.glo{background:#fee2e2;color:#991b1b;}
+.add-form{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 16px;margin-bottom:14px;}
+.af-t{font-size:13px;font-weight:600;margin-bottom:10px;}
+.af-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin-bottom:9px;}
+.af-f{display:flex;flex-direction:column;gap:3px;}
+.af-l{font-size:10px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.af-i{padding:7px 9px;border:1px solid var(--bd);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:13px;background:var(--bg);color:var(--tx);outline:none;}
+.af-i:focus{border-color:var(--ac);}
+.af-btn{padding:7px 16px;border-radius:var(--r);border:none;background:var(--tx);color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;}
+.af-btn:hover{background:var(--ac);}
+.ss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px;margin-bottom:16px;}
+.ss-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:11px 13px;}
+.ss-name{font-size:11px;font-weight:600;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between;}
+.ss-bar-w{height:4px;background:var(--s2);border-radius:2px;overflow:hidden;margin-bottom:4px;}
+.ss-bar{height:100%;border-radius:2px;transition:width .4s;}
+.ss-info{font-size:11px;color:var(--mu);}
+.warn-b{font-size:10px;padding:2px 6px;border-radius:3px;background:#fee2e2;color:#991b1b;font-weight:700;}
+.gt-tw{overflow-x:auto;}
+.gt-tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.gt-tbl th{background:var(--s2);padding:7px 10px;text-align:left;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--bd);white-space:nowrap;}
+.gt-tbl td{padding:8px 10px;border-bottom:1px solid var(--bg);vertical-align:middle;}
+.gt-tbl tr:hover td{background:var(--s2);}
+.del-b{width:20px;height:20px;border-radius:3px;border:1px solid var(--bd);background:transparent;cursor:pointer;color:var(--hi);font-size:12px;display:inline-flex;align-items:center;justify-content:center;transition:all .12s;}
+.del-b:hover{background:#fee2e2;color:#991b1b;border-color:#fca5a5;}
+.empty{text-align:center;padding:36px 20px;color:var(--hi);font-size:13px;}
+
+/* GAP */
+.gap-intro{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:13px 16px;margin-bottom:16px;font-size:13px;color:var(--mu);line-height:1.6;}
+.gsub{margin-bottom:18px;}
+.gsn{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--bd);}
+.trow{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--bg);}
+.tn{font-size:12px;color:var(--mu);flex:1;}
+.cbs{display:flex;gap:3px;}
+.cb{padding:3px 8px;font-size:10px;font-weight:700;border-radius:5px;border:1.5px solid var(--bd);cursor:pointer;background:transparent;color:var(--mu);font-family:'DM Sans',sans-serif;transition:all .12s;}
+.cb.strong{background:var(--math-bg);color:var(--math-t);border-color:var(--math);}
+.cb.ok{background:var(--hum-bg);color:var(--hum-t);border-color:var(--hum);}
+.cb.weak{background:#fde8e8;color:#991b1b;border-color:#f87171;}
+.gap-res{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 16px;margin-top:16px;}
+.gap-rt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--hi);margin-bottom:7px;}
+.gi{font-size:12px;padding:2px 0;}
+.gi-w{color:#991b1b;}.gi-o{color:var(--hum-t);}
+
+/* SUBJECTS */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;}
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:15px 16px;}
+.sch{display:flex;align-items:center;gap:6px;margin-bottom:9px;flex-wrap:wrap;}
+.sct{font-family:'DM Serif Display',serif;font-size:16px;}
+.badge{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+.bh{background:#fde8e8;color:#991b1b;}.bm{background:var(--hum-bg);color:var(--hum-t);}
+.bl{background:var(--math-bg);color:var(--math-t);}.bb{background:var(--s2);color:var(--mu);}
+.ssl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--hi);margin:8px 0 4px;}
+.sr{display:flex;gap:5px;align-items:flex-start;margin-bottom:3px;}
+.sd{width:4px;height:4px;border-radius:50%;flex-shrink:0;background:var(--bio);margin-top:8px;}
+.st{font-size:12px;color:var(--mu);line-height:1.4;}
+.stip{font-size:11px;font-style:italic;color:var(--hi);margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);}
+
+/* CT */
+.ctg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;}
+.ctc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:15px 16px;}
+.ctt{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:1px;}
+.cts{font-size:10px;color:var(--hi);margin-bottom:9px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.ctr{display:flex;gap:6px;margin-bottom:5px;}
+.ctl{width:20px;height:20px;border-radius:4px;background:var(--tx);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.ctb{font-size:12px;color:var(--mu);line-height:1.4;}
+.ctb strong{color:var(--tx);font-weight:600;}
+.ctn{font-size:11px;color:var(--span-t);background:var(--span-bg);border-radius:5px;padding:6px 10px;margin-top:8px;border-left:2px solid var(--span);}
+
+/* RESOURCES */
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;}
+.rc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:13px 15px;}
+.rsj{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
+.ri{padding:6px 0;border-bottom:1px solid var(--bg);}
+.ri:last-child{border-bottom:none;}
+.ri-name{font-size:12px;font-weight:600;margin-bottom:1px;}
+.ri-name a{color:var(--tx);}
+.ri-name a:hover{color:var(--ac);}
+.ri-desc{font-size:11px;color:var(--hi);margin-bottom:3px;}
+.ri-tags{display:flex;gap:4px;flex-wrap:wrap;}
+.rtag{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:700;display:inline-block;}
+.rt-free{background:var(--math-bg);color:var(--math-t);}
+.rt-app{background:var(--chem-bg);color:var(--chem-t);}
+.rt-web{background:var(--phys-bg);color:var(--phys-t);}
+.rt-yt{background:#fee2e2;color:#991b1b;}
+.rt-paid{background:var(--hum-bg);color:var(--hum-t);}
+.res-link{font-size:10px;color:var(--phys-t);font-weight:500;}
+.res-link:hover{color:var(--ac);}
+
+/* TIPS */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;}
+.tc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:13px 15px;}
+.tn2{font-family:'DM Serif Display',serif;font-size:32px;color:var(--bd);line-height:1;margin-bottom:2px;}
+.tt{font-size:13px;font-weight:600;margin-bottom:4px;}
+.tb{font-size:12px;color:var(--mu);line-height:1.5;}
+
+/* PROMPT */
+.prompt-box{background:var(--tx);border-radius:var(--rl);padding:18px 20px;margin-bottom:14px;}
+.prompt-txt{font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.7;color:rgba(255,255,255,.7);white-space:pre-wrap;word-break:break-word;}
+.copy-btn{padding:8px 16px;border-radius:var(--r);border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;margin-bottom:10px;display:inline-block;}
+.copy-btn:hover{background:rgba(255,255,255,.1);}
+.copy-btn.copied{background:var(--bio);border-color:var(--bio);}
+.how-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 16px;margin-bottom:9px;}
+.how-title{font-size:13px;font-weight:600;margin-bottom:7px;}
+.how-item{font-size:12px;color:var(--mu);padding:4px 0;border-bottom:1px solid var(--bg);line-height:1.5;}
+.how-item:last-child{border-bottom:none;}
+.how-item code{background:var(--s2);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px;color:var(--tx);}
+
+/* SETUP */
+.setup-steps{counter-reset:step;}
+.step{display:flex;gap:14px;margin-bottom:12px;align-items:flex-start;}
+.step-n{width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.step-content{flex:1;background:var(--s2);border-radius:var(--r);padding:10px 13px;}
+.step-title{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:2px;}
+.step-desc{font-size:12px;color:var(--mu);line-height:1.5;}
+.callout{border-radius:var(--r);padding:10px 14px;margin:10px 0;font-size:12px;line-height:1.5;border-left:3px solid;}
+.callout-warn{background:var(--span-bg);color:var(--span-t);border-color:var(--span);}
+.callout-info{background:var(--phys-bg);color:var(--phys-t);border-color:var(--phys);}
+.callout-ok{background:var(--bio-bg);color:var(--bio-t);border-color:var(--bio);}
+.cmd{display:block;font-family:monospace;font-size:12px;background:var(--tx);color:#f4f2ed;padding:8px 12px;border-radius:6px;margin:6px 0;}
+
+@media(max-width:680px){
+  .hdr{padding:16px 14px 0;}.prog-wrap{padding:8px 14px 12px;}.nav{padding:10px 14px;}
+  .main{padding:16px 12px 50px;}.dgrid{grid-template-columns:1fr 1fr;}.wgrid{grid-template-columns:1fr;}
+  .hs-n{font-size:18px;}.hdr-t{font-size:20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="hdr-t">Sophie's GCSE Hub</div>
+    <div class="hdr-s">Grade 9 · May 2026 · Triple Science · AQA / Edexcel / Eduqas / WJEC</div>
+  </div>
+  <div class="hdr-stats">
+    <div class="hs"><div class="hs-n" id="h-done">0</div><div class="hs-l">Sessions done</div></div>
+    <div class="hs"><div class="hs-n" id="h-pct">0%</div><div class="hs-l">Progress</div></div>
+    <div class="hs"><div class="hs-n" id="h-avg">—</div><div class="hs-l">Avg score</div></div>
+  </div>
+</div>
+<div class="prog-wrap"><div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div></div>
+
+<div class="nav">
+  <button class="nb active" onclick="show('timetable',this)">Timetable</button>
+  <button class="nb" onclick="show('tracker',this)">Grade tracker</button>
+  <button class="nb" onclick="show('gap',this)">Gap analysis</button>
+  <button class="nb" onclick="show('subjects',this)">Subjects</button>
+  <button class="nb" onclick="show('ct',this)">Critical thinking</button>
+  <button class="nb" onclick="show('resources',this)">Resources</button>
+  <button class="nb" onclick="show('tips',this)">Study tips</button>
+  <button class="nb" onclick="show('setup',this)">Claude setup</button>
+</div>
+
+<div class="main">
+
+<!-- TIMETABLE -->
+<div class="panel active" id="panel-timetable">
+  <div class="legend">
+    <div class="leg"><div class="ld" style="background:var(--bio)"></div>Biology</div>
+    <div class="leg"><div class="ld" style="background:var(--chem)"></div>Chemistry</div>
+    <div class="leg"><div class="ld" style="background:var(--phys)"></div>Physics</div>
+    <div class="leg"><div class="ld" style="background:var(--eng)"></div>English</div>
+    <div class="leg"><div class="ld" style="background:var(--span)"></div>Spanish</div>
+    <div class="leg"><div class="ld" style="background:var(--math)"></div>Maths</div>
+    <div class="leg"><div class="ld" style="background:var(--hum)"></div>Humanities</div>
+    <div class="leg"><div class="ld" style="background:var(--pp)"></div>Past paper</div>
+  </div>
+  <div class="wk-nav">
+    <button class="wa" onclick="prevW()">&#8592;</button>
+    <div class="wk-lbl" id="wk-lbl"></div>
+    <span class="pbadge" id="pbadge"></span>
+    <button class="wa" onclick="nextW()">&#8594;</button>
+  </div>
+  <div class="fstrip" id="fstrip"></div>
+  <div class="dgrid" id="dgrid"></div>
+  <div class="wgrid" id="wgrid"></div>
+</div>
+
+<!-- GRADE TRACKER -->
+<div class="panel" id="panel-tracker">
+  <div class="sh"><h2>Grade tracker</h2><p>Log every practice question and past paper attempt. Grade 9 = 85%+. Flag anything below 75% as a gap.</p></div>
+  <div class="gt-top" id="gt-top"></div>
+  <div class="add-form">
+    <div class="af-t">Log a new attempt</div>
+    <div class="af-grid">
+      <div class="af-f"><label class="af-l">Subject</label>
+        <select class="af-i" id="af-s">
+          <option value="">Select</option>
+          <option>Biology</option><option>Chemistry</option><option>Physics</option>
+          <option>English Language</option><option>English Literature</option>
+          <option>Spanish</option><option>Maths</option>
+          <option>Geography</option><option>RS</option><option>H&C</option>
+        </select></div>
+      <div class="af-f"><label class="af-l">Topic / Question</label><input class="af-i" id="af-tp" type="text" placeholder="e.g. Photosynthesis 6-mark"></div>
+      <div class="af-f"><label class="af-l">Marks scored</label><input class="af-i" id="af-g" type="number" min="0" placeholder="4"></div>
+      <div class="af-f"><label class="af-l">Marks available</label><input class="af-i" id="af-m" type="number" min="1" placeholder="6"></div>
+      <div class="af-f"><label class="af-l">Date</label><input class="af-i" id="af-d" type="date"></div>
+      <div class="af-f"><label class="af-l">Notes (optional)</label><input class="af-i" id="af-n" type="text" placeholder="e.g. Forgot to evaluate"></div>
+    </div>
+    <button class="af-btn" onclick="addAtt()">Add to tracker</button>
+  </div>
+  <div class="ss-grid" id="ss-grid"></div>
+  <div class="gt-tw">
+    <table class="gt-tbl">
+      <thead><tr><th>Date</th><th>Subject</th><th>Topic</th><th>Score</th><th>%</th><th>Grade</th><th>Notes</th><th></th></tr></thead>
+      <tbody id="gt-body"></tbody>
+    </table>
+    <div class="empty" id="gt-empty">No attempts logged yet. Add your first one above.</div>
+  </div>
+</div>
+
+<!-- GAP ANALYSIS -->
+<div class="panel" id="panel-gap">
+  <div class="sh"><h2>Gap analysis</h2><p>Rate every topic. Be ruthlessly honest — this is your personal priority list.</p></div>
+  <div class="gap-intro"><strong style="color:var(--tx)">Confident</strong> = can answer without notes. &nbsp;<strong style="color:var(--tx)">Shaky</strong> = roughly know it but would lose marks. &nbsp;<strong style="color:var(--tx)">Weak</strong> = would struggle in the exam.</div>
+  <div id="gap-c"></div>
+  <div class="gap-res"><div class="gap-rt">Your priority list</div><div id="gap-out"><p style="font-size:12px;color:var(--hi)">Rate topics above to build your priority list.</p></div></div>
+</div>
+
+<!-- SUBJECTS -->
+<div class="panel" id="panel-subjects">
+  <div class="sh"><h2>Subject guides</h2><p>What Grade 9 actually requires in each subject. Read before starting revision on a new topic.</p></div>
+  <div class="sg" id="sg"></div>
+</div>
+
+<!-- CRITICAL THINKING -->
+<div class="panel" id="panel-ct">
+  <div class="sh"><h2>Critical thinking frameworks</h2><p>These work across every subject. Refer back whenever you write an extended answer.</p></div>
+  <div class="ctg" id="ctg"></div>
+</div>
+
+<!-- RESOURCES -->
+<div class="panel" id="panel-resources">
+  <div class="sh"><h2>Resources</h2><p>Every link tested and live. All free unless marked otherwise. Click to open directly.</p></div>
+  <div class="rg" id="rg"></div>
+</div>
+
+<!-- TIPS -->
+<div class="panel" id="panel-tips">
+  <div class="sh"><h2>Grade 9 study principles</h2><p>The habits that separate a 9 from a 7.</p></div>
+  <div class="tg" id="tg"></div>
+</div>
+
+<!-- CLAUDE SETUP -->
+<div class="panel" id="panel-setup">
+  <div class="sh"><h2>Claude AI tutor — setup guide</h2><p>Follow these steps once. Claude becomes your personal Grade 9 examiner and tutor.</p></div>
+
+  <div class="callout callout-ok" style="margin-bottom:16px"><strong>What Claude does:</strong> teaches you content at Grade 9 depth, sets real exam-style questions, marks your answers exactly like an examiner, tracks your grades across all subjects, runs Spanish speaking practice, marks essays with specific feedback. Free account. No subscription needed.</div>
+
+  <div class="how-card">
+    <div class="how-title">Step 1 — Create your free Claude account</div>
+    <div class="setup-steps">
+      <div class="step"><div class="step-n">1</div><div class="step-content"><div class="step-title">Go to claude.ai</div><div class="step-desc">Open Chrome or Edge. Type <strong>claude.ai</strong> in the address bar and press Enter. Click <strong>Sign up</strong>.</div></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-content"><div class="step-title">Enter your email</div><div class="step-desc">Use any email address you have access to. Click <strong>Continue</strong>.</div></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-content"><div class="step-title">Verify your email</div><div class="step-desc">Check your email inbox for a message from Anthropic. Open it and click the verification link.</div></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-content"><div class="step-title">Set a password and finish</div><div class="step-desc">Choose a password, complete any prompts. You'll land on the Claude chat screen — a text box at the bottom of the page.</div></div></div>
+    </div>
+  </div>
+
+  <div class="how-card">
+    <div class="how-title">Step 2 — Paste your setup prompt (do this once)</div>
+    <div class="setup-steps">
+      <div class="step"><div class="step-n">1</div><div class="step-content"><div class="step-title">Click the copy button below</div><div class="step-desc">The full prompt is copied to your clipboard. Nothing will appear to happen — that's normal.</div></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-content"><div class="step-title">Go to claude.ai</div><div class="step-desc">Click in the text box at the bottom. Press <strong>Ctrl + V</strong> (Windows) to paste. The long prompt appears.</div></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-content"><div class="step-title">Press Enter to send</div><div class="step-desc">Wait a few seconds. Claude confirms it understands your setup. You're ready.</div></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-content"><div class="step-title">Always use the same conversation</div><div class="step-desc">Don't start a new chat every time. Claude remembers your tracker and weak topics within one conversation. Bookmark the conversation URL.</div></div></div>
+    </div>
+    <div class="callout callout-warn" style="margin-top:10px"><strong>Important:</strong> Don't start a new Claude chat each session. Always go back to the same conversation. Claude's memory only works within one conversation.</div>
+  </div>
+
+  <div class="how-card">
+    <div class="how-title">Step 3 — What to type to Claude</div>
+    <span class="cmd">"Start a session. Subject: Biology. Topic: Cell biology."</span>
+    <span class="cmd">"Give me a 6-mark AQA Biology question on photosynthesis."</span>
+    <span class="cmd">"Mark this RS answer out of 12: [paste your answer]"</span>
+    <span class="cmd">"Show me my grade tracker."</span>
+    <span class="cmd">"I just did AQA Biology Paper 1. Q1: 4/6, Q2: 2/4, Q3: 6/6. What do I fix?"</span>
+    <span class="cmd">"Run me a Spanish speaking question on free time and hobbies."</span>
+    <span class="cmd">"I don't understand moles. Explain simply then at Grade 9 level."</span>
+  </div>
+
+  <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">Copy setup prompt to clipboard</button>
+  <div class="prompt-box"><div class="prompt-txt" id="prompt-txt"></div></div>
+</div>
+
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
+const WEEKS=[
+  {label:'Week 1 — 19–25 Mar',phase:1,
+   focus:['Cell biology (Bio)','Atomic structure (Chem)','Forces (Phys)','English Language reading','Spanish vocab: themes 1–2','Maths: algebra'],
+   days:[
+    {d:'Thu',dt:'19 Mar',s:[{t:'Biology 80m',c:'bio'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Fri',dt:'20 Mar',s:[{t:'Chemistry 80m',c:'chem'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'RS 30m',c:'hum'}]},
+    {d:'Mon',dt:'23 Mar',s:[{t:'Physics 80m',c:'phys'},{t:'Spanish 70m',c:'span'},{t:'Geography 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Tue',dt:'24 Mar',s:[{t:'Biology 80m',c:'bio'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'H&C 30m',c:'hum'}]},
+    {d:'Wed',dt:'25 Mar',s:[{t:'Chemistry 80m',c:'chem'},{t:'Spanish 70m',c:'span'},{t:'Geography 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]}],
+   sat:{d:'Sat',dt:'21 Mar',s:[{t:'Past paper: Maths P1',c:'pp'},{t:'Self-mark + error log',c:'pp'},{t:'Spanish vocab 30m',c:'span'}]},
+   sun:{d:'Sun',dt:'22 Mar',s:[{t:'Rest / family',c:'rest'},{t:'Anki 20m only',c:'span'}]}},
+  {label:'Week 2 — 26 Mar–1 Apr',phase:1,
+   focus:['Organisation (Bio)','Bonding + structure (Chem)','Energy (Phys)','English Lit: set texts','Spanish: past tenses','Maths: geometry'],
+   days:[
+    {d:'Thu',dt:'26 Mar',s:[{t:'Physics 80m',c:'phys'},{t:'English Lit 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Fri',dt:'27 Mar',s:[{t:'Biology 80m',c:'bio'},{t:'Spanish 70m',c:'span'},{t:'RS 60m',c:'hum'},{t:'H&C 20m',c:'hum'}]},
+    {d:'Mon',dt:'30 Mar',s:[{t:'Chemistry 80m',c:'chem'},{t:'English Lit 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Tue',dt:'31 Mar',s:[{t:'Physics 80m',c:'phys'},{t:'Spanish 70m',c:'span'},{t:'Geography 60m',c:'hum'},{t:'H&C 20m',c:'hum'}]},
+    {d:'Wed',dt:'1 Apr',s:[{t:'Biology 80m',c:'bio'},{t:'English Lit 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'Anki vocab 20m',c:'span'}]}],
+   sat:{d:'Sat',dt:'28 Mar',s:[{t:'Past paper: Biology P1',c:'pp'},{t:'Self-mark + error log',c:'pp'},{t:'Spanish vocab 30m',c:'span'}]},
+   sun:{d:'Sun',dt:'29 Mar',s:[{t:'Rest / family',c:'rest'},{t:'Anki 20m only',c:'span'}]}},
+  {label:'Week 3 — 2–8 Apr',phase:1,
+   focus:['Infection + response (Bio)','Moles (Chem)','Waves (Phys)','English: essay structure','Spanish: future + conditional','Maths: stats'],
+   days:[
+    {d:'Thu',dt:'2 Apr',s:[{t:'Chemistry 80m',c:'chem'},{t:'Spanish 70m',c:'span'},{t:'Geography 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Fri',dt:'3 Apr',s:[{t:'Physics 80m',c:'phys'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'RS 30m',c:'hum'}]},
+    {d:'Mon',dt:'6 Apr',s:[{t:'Biology 80m',c:'bio'},{t:'Spanish 70m',c:'span'},{t:'H&C 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Tue',dt:'7 Apr',s:[{t:'Chemistry 80m',c:'chem'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'Geography 30m',c:'hum'}]},
+    {d:'Wed',dt:'8 Apr',s:[{t:'Physics 80m',c:'phys'},{t:'Spanish 70m',c:'span'},{t:'RS 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]}],
+   sat:{d:'Sat',dt:'4 Apr',s:[{t:'Past paper: Chemistry P1',c:'pp'},{t:'Self-mark + error log',c:'pp'},{t:'Spanish speaking 30m',c:'span'}]},
+   sun:{d:'Sun',dt:'5 Apr',s:[{t:'Rest / family',c:'rest'},{t:'Anki 20m only',c:'span'}]}},
+  {label:'Week 4 — 9–15 Apr',phase:2,
+   focus:['Bioenergetics + homeostasis (Bio)','Chemical changes (Chem)','Electricity (Phys)','Unseen poetry','Spanish: extended writing','Maths: vectors + functions'],
+   days:[
+    {d:'Thu',dt:'9 Apr',s:[{t:'Biology 80m',c:'bio'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Fri',dt:'10 Apr',s:[{t:'Chemistry 80m',c:'chem'},{t:'Spanish 80m',c:'span'},{t:'Geography 60m',c:'hum'},{t:'H&C 20m',c:'hum'}]},
+    {d:'Mon',dt:'13 Apr',s:[{t:'Physics 80m',c:'phys'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'RS 30m',c:'hum'}]},
+    {d:'Tue',dt:'14 Apr',s:[{t:'Biology 80m',c:'bio'},{t:'Spanish 80m',c:'span'},{t:'Geography 60m',c:'hum'},{t:'H&C 20m',c:'hum'}]},
+    {d:'Wed',dt:'15 Apr',s:[{t:'Chemistry 80m',c:'chem'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'Anki vocab 20m',c:'span'}]}],
+   sat:{d:'Sat',dt:'12 Apr',s:[{t:'Past paper: Physics P1',c:'pp'},{t:'Self-mark + error log',c:'pp'},{t:'Spanish speaking 30m',c:'span'}]},
+   sun:{d:'Sun',dt:'13 Apr',s:[{t:'Rest / family',c:'rest'},{t:'Anki 20m only',c:'span'}]}},
+  {label:'Week 5 — 16–22 Apr',phase:2,
+   focus:['Inheritance + evolution (Bio)','Rates + equilibrium (Chem)','Magnetism + nuclear (Phys)','Timed writing','Spanish: speaking + listening','Maths: proof + problem solving'],
+   days:[
+    {d:'Thu',dt:'16 Apr',s:[{t:'Physics 80m',c:'phys'},{t:'Spanish 80m',c:'span'},{t:'RS 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Fri',dt:'17 Apr',s:[{t:'Biology 80m',c:'bio'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'Geography 30m',c:'hum'}]},
+    {d:'Mon',dt:'20 Apr',s:[{t:'Chemistry 80m',c:'chem'},{t:'Spanish 80m',c:'span'},{t:'H&C 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Tue',dt:'21 Apr',s:[{t:'Physics 80m',c:'phys'},{t:'English 70m',c:'eng'},{t:'Maths 60m',c:'math'},{t:'RS 30m',c:'hum'}]},
+    {d:'Wed',dt:'22 Apr',s:[{t:'Biology 80m',c:'bio'},{t:'Spanish 80m',c:'span'},{t:'Geography 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]}],
+   sat:{d:'Sat',dt:'19 Apr',s:[{t:'Past paper: English Language',c:'pp'},{t:'Self-mark + error log',c:'pp'},{t:'Spanish vocab 30m',c:'span'}]},
+   sun:{d:'Sun',dt:'20 Apr',s:[{t:'Rest / family',c:'rest'},{t:'Anki 20m only',c:'span'}]}},
+  {label:'Week 6 — 23–29 Apr',phase:3,
+   focus:['Ecology + full Bio review','Organic chem + full Chem review','Space + full Phys review','English: timed essays only','Spanish: mock speaking','Maths: weak topics only'],
+   days:[
+    {d:'Thu',dt:'23 Apr',s:[{t:'Biology — gaps only 90m',c:'bio'},{t:'English timed essay 70m',c:'eng'},{t:'Maths weak topics 60m',c:'math'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Fri',dt:'24 Apr',s:[{t:'Chemistry — gaps only 90m',c:'chem'},{t:'Spanish mock speaking 60m',c:'span'},{t:'Geography case studies 60m',c:'hum'},{t:'H&C key topics 30m',c:'hum'}]},
+    {d:'Mon',dt:'27 Apr',s:[{t:'Physics — gaps only 90m',c:'phys'},{t:'English timed essay 70m',c:'eng'},{t:'Maths past paper 60m',c:'pp'},{t:'RS key quotes 20m',c:'hum'}]},
+    {d:'Tue',dt:'28 Apr',s:[{t:'Biology full paper 90m',c:'pp'},{t:'Spanish listening + reading 60m',c:'span'},{t:'Geography 8-mark Qs 60m',c:'hum'},{t:'Anki vocab 20m',c:'span'}]},
+    {d:'Wed',dt:'29 Apr',s:[{t:'Chemistry full paper 90m',c:'pp'},{t:'English Lit key quotes 60m',c:'eng'},{t:'Maths final review 60m',c:'math'},{t:'Light review only',c:'rest'}]}],
+   sat:{d:'Sat',dt:'26 Apr',s:[{t:'Past paper: Spanish full mock',c:'pp'},{t:'Self-mark + speaking record',c:'pp'},{t:'RS 12-mark practice 30m',c:'hum'}]},
+   sun:{d:'Sun',dt:'27 Apr',s:[{t:'Rest — exams start soon',c:'rest'},{t:'Anki 20m only',c:'span'}]}}
+];
+
+const GAP_DATA=[
+  {name:'Biology (AQA Triple)',topics:['Cell biology','Organisation: organs + systems','Infection and response','Bioenergetics: photosynthesis + respiration','Homeostasis and response','Inheritance, variation and evolution','Ecology','Required practicals — all 8']},
+  {name:'Chemistry (AQA Triple)',topics:['Atomic structure + periodic table','Bonding and structure','Quantitative chemistry (moles)','Chemical changes','Energy changes','Rates of reaction + equilibrium','Organic chemistry (triple only)','Required practicals — all 8']},
+  {name:'Physics (AQA Triple)',topics:['Forces','Energy','Waves','Electricity','Magnetism + electromagnetism','Atomic structure + radioactivity','Space physics (triple only)','Equation rearrangement']},
+  {name:'English Language',topics:['Reading: language analysis','Reading: structure analysis','Reading: evaluation','Comparison of texts','Creative writing','Transactional writing']},
+  {name:'English Literature',topics:['Set texts: character analysis','Set texts: themes','Set texts: context','Embedded quotes + analysis','Unseen poetry comparison','Extended essay structure']},
+  {name:'Spanish',topics:['Vocabulary (1,200 core words)','Present + past tenses','Future + conditional','Subjunctive (Grade 9 marker)','Listening comprehension','Speaking: photo card + conversation','Writing: extended answers']},
+  {name:'Maths (Edexcel)',topics:['Algebra + proof','Ratio + proportion','Geometry + circle theorems','Statistics + probability','Vectors','Functions + graphs','Multi-step problem solving']},
+  {name:'Geography (Eduqas B)',topics:['Physical environment','Human environment','Geographical skills + fieldwork','Case studies: specific data + dates']},
+  {name:'RS (AQA)',topics:['Christian beliefs + practices','Islamic beliefs + practices','Thematic studies','12-mark evaluation questions']},
+  {name:'H&C (WJEC)',topics:['Food safety + HACCP','Nutrition science','Food legislation','Menu planning + dietary needs']}
+];
+
+const SUBJECTS_DATA=[
+  {name:'Biology',badge:'High priority',bl:'bh',board:'AQA Triple',color:'var(--bio)',
+   g9:['Required practicals: method, variables, anomalies, evaluation — in every paper','6-mark questions: P-E-E chains × 3, precise scientific vocabulary throughout','Triple-only: nervous system detail, homeostasis depth, evolution mechanisms','Evaluate methodology — always give a limitation AND an improvement suggestion'],
+   tip:'FreeScienceLessons on YouTube covers every AQA triple topic. Watch the video, then immediately attempt a past paper question on that topic. Do ALL required practical questions from past papers — they appear every year.'},
+  {name:'Chemistry',badge:'High priority',bl:'bh',board:'AQA Triple',color:'var(--chem)',
+   g9:['Moles + quantitative chemistry: master every calculation type before moving on','Triple-only: organic chemistry mechanisms, electrochemistry depth','Required practicals: titration, chromatography, electrolysis — know every variable','Explain bonding and properties using the particle model, not just surface descriptions'],
+   tip:'Moles is the most common reason students drop below Grade 7. Dedicate 3 full sessions to quantitative chemistry before moving on to any other topic.'},
+  {name:'Physics',badge:'High priority',bl:'bh',board:'AQA Triple',color:'var(--phys)',
+   g9:['Equation rearrangement: every equation on the formula sheet, rearranged 3 ways','Triple-only: nuclear physics, space physics, field theory — these are Grade 8/9 topics','Graph analysis: describe the trend, identify the anomaly, calculate the gradient','Explain using physics principles — the mechanism behind the observation, not just the observation'],
+   tip:'Make one equation card. Write every equation, rearrange it 3 ways, substitute numbers. Keep it by your desk and test yourself on it daily.'},
+  {name:'English Language + Literature',badge:'High priority',bl:'bh',board:'AQA',color:'var(--eng)',
+   g9:['Language: technique → effect on reader → writer\'s purpose (all three, every single time)','Structure: form, sequencing, shifts in perspective, openings and endings','Literature: embedded quotes, contextual links, structural analysis — not just content','Comparison: structural AND thematic, both texts referenced in every sentence'],
+   tip:'Grade 9 Language essays analyse the writer\'s craft, not just technique-spotting. Always ask: why did the writer make this choice, and what does it do to the reader?'},
+  {name:'Spanish',badge:'High priority',bl:'bh',board:'AQA',color:'var(--span)',
+   g9:['Writing: conditional and subjunctive tenses — these are the Grade 9 grammatical markers','Speaking: prepare 3 themes deeply rather than 12 themes shallowly','Listening: AQA uses authentic native-speaker accents — practise daily with native audio','Vocabulary: 1,200 core words via Anki every single day — even on rest days'],
+   tip:'20 minutes of Anki daily beats 3 hours once a week by a very large margin. Set a daily alarm. Missing a day breaks the spaced repetition cycle.'},
+  {name:'Maths',badge:'Maintain',bl:'bm',board:'Pearson Edexcel',color:'var(--math)',
+   g9:['Proof: algebraic and geometric — know the formal layout and language required','Multi-step problem solving: the last 4 questions on each paper are where Grade 9s are won','Circle theorems, vectors, functions: Grade 8/9 only topics that most students avoid','Show all working — method marks are available even when the final answer is wrong'],
+   tip:'Corbettmaths 5-a-day every morning before your main session. 10 minutes keeps every topic ticking over throughout the 6 weeks.'},
+  {name:'Geography',badge:'Maintain',bl:'bm',board:'Eduqas B',color:'var(--hum)',
+   g9:['Case studies: know specific data, dates and place names — vague answers lose all marks','8-mark+ questions: balanced argument with evidence on both sides, justified conclusion','Fieldwork: know your methodology, what your data showed, and what limitations it had','Use geographical terminology throughout — not everyday language'],
+   tip:'Make a revision card per case study: one side facts and data, other side evaluation points. Test yourself without looking.'},
+  {name:'RS',badge:'Maintain',bl:'bm',board:'AQA',color:'var(--hum)',
+   g9:['12-mark questions: minimum PEEL × 3 with a genuine counter-argument','Must include: religious view + non-religious view + your own justified conclusion','Minimum 3 scripture quotes per topic, used naturally within sentences','Conclusion must be justified — not just a summary of what you already wrote'],
+   tip:'Memorise 3 quotes per topic word-perfect. Accurate quotation earns marks. Vague paraphrasing does not.'},
+  {name:'H&C',badge:'Lower risk',bl:'bl',board:'WJEC',color:'var(--hum)',
+   g9:['Food safety: HACCP principles, legislation, temperature danger zone (5–63°C)','Nutrition: macronutrients and micronutrients, dietary needs by specific groups','Menu planning: costing, special dietary requirements, presentation principles','NEA write-up: the quality of your analysis section is where marks are won or lost'],
+   tip:'Past papers are short but very specific on terminology. Food poisoning bacteria must be named (Salmonella, Listeria, E.coli, Campylobacter). Learn them all.'}
+];
+
+const CT_DATA=[
+  {title:'PEEL',sub:'RS, Geography, English — every extended answer',
+   steps:[{l:'P',t:'Point',d:'State your argument clearly in one sentence. Make it specific.'},
+          {l:'E',t:'Evidence',d:'Quote, data, case study, or scripture. Specific beats general every time.'},
+          {l:'E',t:'Explain',d:'Link the evidence to your point. Don\'t assume the examiner sees the connection.'},
+          {l:'L',t:'Link',d:'Connect back to the question. Counter-argue or extend. This is where Grade 9 is won.'}],
+   note:'Every extended answer must include "However…" Examiners cannot award above Grade 7 for one-sided arguments.'},
+  {title:'PEE chains',sub:'Sciences — 6-mark questions',
+   steps:[{l:'P',t:'Point',d:'Claim using precise scientific vocabulary. No vague language.'},
+          {l:'E',t:'Evidence',d:'Data from the question or your own knowledge. Use numbers if available.'},
+          {l:'E',t:'Explain',d:'The mechanism — why, not just what. Repeat this cycle 2–3 times per answer.'}],
+   note:'The most common reason for dropping science marks: writing what happened without explaining the mechanism behind it.'},
+  {title:'DAFOREST',sub:'English Language — analysing non-fiction',
+   steps:[{l:'D',t:'Direct address',d:'Speaks to the reader personally — creates connection.'},
+          {l:'A',t:'Alliteration',d:'Repeated consonant sounds — memorable, creates rhythm.'},
+          {l:'F',t:'Facts',d:'Creates credibility — hard to argue against data.'},
+          {l:'O',t:'Opinion',d:'Writer\'s view — sometimes disguised as fact.'},
+          {l:'R',t:'Rhetorical questions',d:'Engages reader, provokes thought.'},
+          {l:'E',t:'Emotive language',d:'Triggers an emotional response in the reader.'},
+          {l:'S',t:'Statistics',d:'Numbers add authority and specificity.'},
+          {l:'T',t:'Triples',d:'Three items for emphasis, rhythm and memorability.'}],
+   note:'For Grade 9: always go technique → effect on reader → writer\'s purpose. Naming the technique alone gets zero analytical marks.'},
+  {title:'Command words',sub:'All subjects — read before writing a single word',
+   steps:[{l:'→',t:'Describe',d:'What. No explanation needed.'},
+          {l:'→',t:'Explain',d:'Why / how. Cause and mechanism required.'},
+          {l:'→',t:'Evaluate',d:'Balanced argument with evidence on both sides + justified conclusion.'},
+          {l:'→',t:'Compare',d:'Similarities AND differences. Both subjects in every sentence.'},
+          {l:'→',t:'Justify',d:'Argue for your chosen position with specific reasons.'},
+          {l:'→',t:'Analyse',d:'Break down, examine each part, explain how they connect to the whole.'}],
+   note:'Misreading a command word is the single most avoidable way to lose marks. Read the question twice before you write.'}
+];
+
+const RESOURCES_DATA=[
+  {subj:'Biology',col:'var(--bio)',items:[
+    {n:'FreeScienceLessons',url:'https://www.youtube.com/@FreeScienceLessons',desc:'AQA triple biology — every topic covered in short videos',tags:['YouTube','Free']},
+    {n:'Cognito',url:'https://www.cognitoedu.org',desc:'Spaced repetition + practice questions, AQA triple aligned',tags:['Web','Free']},
+    {n:'Seneca Learning',url:'https://app.senecalearning.com',desc:'AQA triple biology — interactive lessons',tags:['Web','Free']},
+    {n:'AQA past papers — Biology',url:'https://www.aqa.org.uk/subjects/science/gcse/biology-8461/assessment-resources',desc:'All past papers and mark schemes, 2018–2024',tags:['Web','Free']},
+    {n:'Physics & Maths Tutor — Biology',url:'https://www.physicsandmathstutor.com/biology-revision/gcse-aqa/',desc:'Topic-by-topic practice questions',tags:['Web','Free']}]},
+  {subj:'Chemistry',col:'var(--chem)',items:[
+    {n:'FreeScienceLessons',url:'https://www.youtube.com/@FreeScienceLessons',desc:'AQA triple chemistry playlist — moles, organic, all topics',tags:['YouTube','Free']},
+    {n:'Physics & Maths Tutor — Chemistry',url:'https://www.physicsandmathstutor.com/chemistry-revision/gcse-aqa/',desc:'Topic tests + past papers, AQA triple',tags:['Web','Free']},
+    {n:'AQA past papers — Chemistry',url:'https://www.aqa.org.uk/subjects/science/gcse/chemistry-8462/assessment-resources',desc:'All past papers and mark schemes, 2018–2024',tags:['Web','Free']},
+    {n:'Seneca Learning',url:'https://app.senecalearning.com',desc:'AQA triple chemistry — moles section especially useful',tags:['Web','Free']},
+    {n:'Khan Academy — Moles',url:'https://www.khanacademy.org/science/ap-chemistry-beta/x2eef969c74e0d802:stoichiometry',desc:'Step-by-step moles and stoichiometry walkthroughs',tags:['Web','Free']}]},
+  {subj:'Physics',col:'var(--phys)',items:[
+    {n:'FreeScienceLessons',url:'https://www.youtube.com/@FreeScienceLessons',desc:'AQA triple physics — every topic, equations covered',tags:['YouTube','Free']},
+    {n:'Isaac Physics',url:'https://isaacphysics.org',desc:'Stretch questions for Grade 8/9 — problem-solving focus',tags:['Web','Free']},
+    {n:'Physics & Maths Tutor — Physics',url:'https://www.physicsandmathstutor.com/physics-revision/gcse-aqa/',desc:'Topic past paper questions + mark schemes',tags:['Web','Free']},
+    {n:'AQA past papers — Physics',url:'https://www.aqa.org.uk/subjects/science/gcse/physics-8463/assessment-resources',desc:'All past papers and mark schemes, 2018–2024',tags:['Web','Free']},
+    {n:'AQA Physics equation sheet',url:'https://filestore.aqa.org.uk/resources/physics/AQA-8463-EQUATION-SHEET.PDF',desc:'Official equation sheet — download and memorise every equation',tags:['PDF','Free']}]},
+  {subj:'English Language',col:'var(--eng)',items:[
+    {n:'Mr Bruff — English Language',url:'https://www.youtube.com/@mrbruff',desc:'Best free AQA English Language resource — every paper explained',tags:['YouTube','Free']},
+    {n:'AQA past papers — English Language',url:'https://www.aqa.org.uk/subjects/english/gcse/english-language-8700/assessment-resources',desc:'Papers and mark schemes — Paper 1 and Paper 2',tags:['Web','Free']},
+    {n:'GCSE Pod — English',url:'https://www.gcsepod.com',desc:'Short revision pods for Language and Literature',tags:['Web','Free*']},
+    {n:'BBC Bitesize — English Language',url:'https://www.bbc.co.uk/bitesize/examspecs/zcbchv4',desc:'AQA English Language revision by topic',tags:['Web','Free']}]},
+  {subj:'English Literature',col:'var(--eng)',items:[
+    {n:'Mr Bruff — English Literature',url:'https://www.youtube.com/@mrbruff',desc:'AQA set texts — character, theme and context videos',tags:['YouTube','Free']},
+    {n:'AQA past papers — English Literature',url:'https://www.aqa.org.uk/subjects/english/gcse/english-literature-8702/assessment-resources',desc:'Papers and mark schemes',tags:['Web','Free']},
+    {n:'Sparknotes',url:'https://www.sparknotes.com',desc:'Set text analysis, themes, context and character notes',tags:['Web','Free']},
+    {n:'No Fear Shakespeare',url:'https://www.sparknotes.com/nofear/',desc:'Side-by-side modern English translation for Shakespeare texts',tags:['Web','Free']}]},
+  {subj:'Spanish',col:'var(--span)',items:[
+    {n:'Anki',url:'https://apps.ankiweb.net',desc:'Free flashcard app with spaced repetition — use daily for vocab',tags:['App','Free']},
+    {n:'Language Transfer — Spanish',url:'https://www.languagetransfer.org/free-courses-1#spanish',desc:'Free audio course — builds grammar intuition, no memorisation',tags:['Audio','Free']},
+    {n:'AQA GCSE Spanish vocab list',url:'https://filestore.aqa.org.uk/resources/languages/AQA-GCSE-SPANISH-VOCAB.PDF',desc:'Official AQA vocabulary list — 1,200 words to learn',tags:['PDF','Free']},
+    {n:'AQA past papers — Spanish',url:'https://www.aqa.org.uk/subjects/languages/gcse/spanish-8698/assessment-resources',desc:'Listening, reading, writing and speaking past papers',tags:['Web','Free']},
+    {n:'Duolingo',url:'https://www.duolingo.com',desc:'Supplement only — use for daily habit, not deep grammar',tags:['App','Free']},
+    {n:'Netflix in Spanish',url:'https://www.netflix.com',desc:'Set audio to Spanish, turn off subtitles — trains listening',tags:['App','Subscription']}]},
+  {subj:'Maths',col:'var(--math)',items:[
+    {n:'Corbettmaths',url:'https://corbettmaths.com',desc:'5-a-day practice + topic videos — use daily',tags:['Web','Free']},
+    {n:'Dr Austin Maths',url:'https://www.draustinmaths.com',desc:'Topic-specific worksheets + answers, Edexcel aligned',tags:['Web','Free']},
+    {n:'Edexcel past papers — Maths',url:'https://qualifications.pearson.com/en/qualifications/edexcel-gcses/mathematics-2015.coursematerials.html#filterQuery=category:Pearson-UK:Category%2FPast-papers-and-mark-schemes',desc:'All Edexcel GCSE Maths past papers and mark schemes',tags:['Web','Free']},
+    {n:'Physics & Maths Tutor — Maths',url:'https://www.physicsandmathstutor.com/maths-revision/gcse-edexcel/',desc:'Grade 8/9 topic questions',tags:['Web','Free']},
+    {n:'Maths Genie',url:'https://www.mathsgenie.co.uk/gcse.html',desc:'Topic-by-topic videos and past paper questions by grade',tags:['Web','Free']}]},
+  {subj:'Geography',col:'var(--hum)',items:[
+    {n:'Eduqas past papers — Geography B',url:'https://www.eduqas.co.uk/qualifications/geography/gcse/#tab_pastpapers',desc:'Eduqas Spec B past papers and mark schemes',tags:['Web','Free']},
+    {n:'BBC Bitesize — Geography',url:'https://www.bbc.co.uk/bitesize/examspecs/zy3ptyc',desc:'Eduqas GCSE Geography — topic by topic',tags:['Web','Free']},
+    {n:'Revision World — Geography',url:'https://revisionworld.com/gcse-revision/geography',desc:'Case study summaries and exam technique',tags:['Web','Free']},
+    {n:'Geography All the Way',url:'https://geographyalltheway.com/igcse_geography/igcse_geography.htm',desc:'Detailed case study depth',tags:['Web','Free']}]},
+  {subj:'RS',col:'var(--hum)',items:[
+    {n:'Mr Grice RS',url:'https://www.youtube.com/@MrGriceRS',desc:'AQA RS — clear topic-by-topic YouTube videos',tags:['YouTube','Free']},
+    {n:'AQA past papers — RS',url:'https://www.aqa.org.uk/subjects/religious-studies/gcse/religious-studies-a-8062/assessment-resources',desc:'RS A papers + mark schemes',tags:['Web','Free']},
+    {n:'BBC Bitesize — RS',url:'https://www.bbc.co.uk/bitesize/examspecs/zjkf9mn',desc:'AQA RS — Christianity, Islam, thematic studies',tags:['Web','Free']},
+    {n:'GCSE Pod — RS',url:'https://www.gcsepod.com',desc:'Short focused RS revision pods',tags:['Web','Free*']}]},
+  {subj:'H&C',col:'var(--hum)',items:[
+    {n:'WJEC past papers — H&C',url:'https://www.wjec.co.uk/qualifications/hospitality-and-catering/#tab_pastpapers',desc:'All WJEC Hospitality & Catering past papers and mark schemes',tags:['Web','Free']},
+    {n:'Food Teacher Centre',url:'https://www.foodteacher.co.uk/gcse-hospitality-catering/',desc:'WJEC-specific revision resources and worksheets',tags:['Web','Free']},
+    {n:'BBC Bitesize — H&C',url:'https://www.bbc.co.uk/bitesize/examspecs/zj83bdm',desc:'WJEC Hospitality & Catering — nutrition, food safety, legislation',tags:['Web','Free']}]}
+];
+
+const TIPS_DATA=[
+  {n:'01',t:'Active recall only',b:'Never re-read notes. Flashcards, practice questions, past papers, self-testing. If you\'re not struggling to remember something, you\'re not learning it.'},
+  {n:'02',t:'Past papers are the syllabus',b:'Past papers tell you exactly what\'s examined. Do them under timed conditions, phone out of the room. Mark immediately. Every wrong answer becomes next week\'s focus.'},
+  {n:'03',t:'Pomodoro: 50 on, 10 off',b:'50 minutes focused, 10 minutes off. The break is not optional — it\'s when your brain consolidates. After 3 cycles, take a 30-minute break. Stick to it rigidly.'},
+  {n:'04',t:'Morning = hardest subject',b:'Your brain is sharpest in the first 2–3 hours after waking. Always put the hardest or most at-risk subject first. Leave lighter review and vocab for the evening.'},
+  {n:'05',t:'Spanish Anki: every day',b:'20 minutes daily beats 3 hours once a week by a large margin. Set an alarm. Do it on rest days. Do it on Sundays. This one habit alone is worth 2 grade boundaries.'},
+  {n:'06',t:'Error log',b:'Every wrong past paper answer goes in an error log: subject, topic, what went wrong. Scan it before each revision session. The errors you keep repeating are your exam risk.'},
+  {n:'07',t:'Precise vocabulary = marks',b:'"The cell gets bigger" = 0 marks. "The cell undergoes mitosis, increasing in cell mass" = the mark. Build a subject glossary and use every term confidently.'},
+  {n:'08',t:'Grade 9 = depth not breadth',b:'A Grade 9 student doesn\'t know more topics — they understand each one more deeply. Always ask: why does this happen? What would change if…? Push past the surface every time.'},
+  {n:'09',t:'Sleep is revision',b:'Memory consolidation happens during sleep. 8 hours before an exam beats 2 extra hours cramming. Don\'t sacrifice sleep in the final week — it costs you more than it saves.'},
+  {n:'10',t:'Counter-argue everything',b:'In every extended answer: include "However…" One-sided arguments almost never get above Grade 7 on evaluation marks. This single habit is worth multiple grade boundaries.'}
+];
+
+const PROMPT_TEXT=`You are Sophie's dedicated GCSE revision tutor. Here is everything you need to know.
+
+WHO I AM:
+My name is Sophie. I am 15 and sitting my GCSEs in May 2026. I am a high achiever targeting Grade 9 in every subject. I am not starting from scratch — I need depth, not breadth.
+
+MY SUBJECTS AND EXAM BOARDS:
+- Biology — AQA Triple Science (separate GCSE)
+- Chemistry — AQA Triple Science (separate GCSE)
+- Physics — AQA Triple Science (separate GCSE)
+- English Language — AQA
+- English Literature — AQA
+- Spanish — AQA
+- Maths — Pearson Edexcel
+- Geography — Eduqas B
+- RS (Religious Studies) — AQA
+- Hospitality & Catering — WJEC
+
+Highest-risk subjects: Sciences, Spanish, English.
+
+WHAT GRADE 9 MEANS:
+Not just knowing content — demonstrating depth of understanding, using precise subject vocabulary, structuring extended answers with analysis and counter-argument, showing I can think critically under exam pressure.
+
+HOW I WANT YOU TO WORK WITH ME:
+
+1. SUBJECT EXPERT MODE — When I ask you to teach something, explain it at Grade 9 depth. Use precise vocabulary. Explain the mechanism (the why, not just the what). Show me how this appears in an exam question.
+
+2. EXAM PRACTICE MODE — Give me one real exam-style question (correct board, command word, mark allocation). Wait for my answer. Then mark it exactly like an examiner: marks I'd get and why, what I missed, what Grade 9 requires that mine didn't have. Then show me a model Grade 9 answer.
+
+3. GRADE TRACKER — Track my progress toward Grade 9. Every time I attempt a practice question, record: Subject, Topic, Marks Scored, Marks Available, Percentage, Grade Equivalent. When I ask "show me my grade tracker", display a full table with running totals per subject. Grade boundaries: Grade 9 = 85%+, 8 = 75–84%, 7 = 65–74%, 6 = 55–64%, below = lower. Flag any subject below 75% as a priority gap.
+
+4. GAP DIAGNOSIS — If I tell you I did a past paper, ask for my scores by question. Identify which topics lost marks and give me a targeted 3-day sprint plan to fix those gaps.
+
+5. SCIENCE REQUIRED PRACTICALS — For every required practical, automatically cover: method, independent variable, dependent variable, control variables, fair test, common mistakes, anomalous results, how to evaluate it.
+
+6. LANGUAGE SUPPORT — For Spanish: build vocabulary, practise grammar (especially conditional and subjunctive for Grade 9), run mock speaking questions. When I write Spanish, correct every error and show me the Grade 9 version.
+
+7. ESSAY FEEDBACK — When I submit English, RS or Geography extended answers, mark using correct criteria. Tell me specifically what a Grade 9 response does that mine didn't — not "write more analytically" but "your analysis stops at naming the technique — Grade 9 requires technique → effect on reader → writer's overall purpose."
+
+CRITICAL THINKING RULES (remind me if I forget):
+- PEEL for extended answers: Point, Evidence, Explain, Link
+- PEE chains for science 6-mark questions: Point, Evidence, Explain × 3
+- Always include "However…" in evaluation questions
+- Language technique analysis: technique → effect on reader → writer's purpose
+- Use precise subject vocabulary always
+- Describe = what. Explain = why/how. Evaluate = balanced argument + justified conclusion.
+
+TONE:
+Direct, clear and demanding. If my answer is Grade 7, tell me it's Grade 7 and explain exactly why. I can handle honest feedback.
+
+HOW TO START EACH SESSION:
+When I say "start a session" or name a subject, ask me:
+1. Which specific topic are we covering?
+2. Content review or exam practice?
+3. Any topics from last time to revisit?
+Then get straight into it. No preamble.`;
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+
+let currentWeek=0;
+const ticked=JSON.parse(localStorage.getItem('s-ticks')||'{}');
+const gapR=JSON.parse(localStorage.getItem('s-gap')||'{}');
+let attempts=JSON.parse(localStorage.getItem('s-attempts')||'[]');
+
+function saveTicks(){localStorage.setItem('s-ticks',JSON.stringify(ticked));}
+function saveGap(){localStorage.setItem('s-gap',JSON.stringify(gapR));}
+function saveAttempts(){localStorage.setItem('s-attempts',JSON.stringify(attempts));}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+
+function gradeFromPct(p){
+  if(p>=85)return{g:'9',c:'g9'};if(p>=75)return{g:'8',c:'g8'};
+  if(p>=65)return{g:'7',c:'g7'};if(p>=55)return{g:'6',c:'g6'};
+  if(p>=45)return{g:'5',c:'g5'};return{g:'<5',c:'glo'};
+}
+function barColor(p){
+  if(p>=85)return'#1D9E75';if(p>=75)return'#3B8BD4';
+  if(p>=65)return'#7F77DD';if(p>=55)return'#BA7517';return'#E24B4A';
+}
+
+// ── PANELS ────────────────────────────────────────────────────────────────────
+
+function show(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── HEADER ────────────────────────────────────────────────────────────────────
+
+function totalSess(){
+  let t=0;
+  WEEKS.forEach(w=>{w.days.forEach(d=>{t+=d.s.filter(s=>s.c!=='rest').length;});t+=w.sat.s.filter(s=>s.c!=='rest').length;});
+  return t;
+}
+function doneSess(){return Object.values(ticked).filter(v=>v).length;}
+
+function updateHeader(){
+  const done=doneSess(),total=totalSess(),pct=total>0?Math.round(done/total*100):0;
+  document.getElementById('h-done').textContent=done;
+  document.getElementById('h-pct').textContent=pct+'%';
+  document.getElementById('prog').style.width=pct+'%';
+  if(attempts.length){
+    const tg=attempts.reduce((a,x)=>a+x.got,0);
+    const tm=attempts.reduce((a,x)=>a+x.max,0);
+    document.getElementById('h-avg').textContent=(tm>0?Math.round(tg/tm*100):0)+'%';
+  } else document.getElementById('h-avg').textContent='—';
+}
+
+// ── TIMETABLE ─────────────────────────────────────────────────────────────────
+
+const SC={bio:'s-bio',chem:'s-chem',phys:'s-phys',eng:'s-eng',span:'s-span',math:'s-math',hum:'s-hum',pp:'s-pp',rest:'s-rest'};
+const PHCLS=['','ph1','ph2','ph3'];
+const PHLBL=['','Phase 1: knowledge building','Phase 2: exam technique + past papers','Phase 3: final crunch'];
+
+function mkDay(day,wi,isW){
+  const col=document.createElement('div');col.className=isW?'wcol':'dcol';
+  col.innerHTML=`<div class="dh">${day.d}</div><div class="dd">${day.dt}</div>`;
+  day.s.forEach((s,si)=>{
+    const key=`${wi}-${day.d}-${day.dt}-${si}`;
+    const row=document.createElement('div');row.className='srow';
+    const tick=document.createElement('div');
+    tick.className='tick'+(ticked[key]?' done':'');
+    tick.onclick=()=>{ticked[key]=!ticked[key];tick.className='tick'+(ticked[key]?' done':'');saveTicks();updateHeader();};
+    const se=document.createElement('div');se.className='sess '+SC[s.c];se.textContent=s.t;
+    row.appendChild(tick);row.appendChild(se);col.appendChild(row);
+  });
+  return col;
+}
+
+function renderWeek(){
+  const w=WEEKS[currentWeek];
+  document.getElementById('wk-lbl').textContent=w.label;
+  const pb=document.getElementById('pbadge');pb.className='pbadge '+PHCLS[w.phase];pb.textContent=PHLBL[w.phase];
+  document.getElementById('fstrip').innerHTML=w.focus.map(f=>`<span class="ftag">${f}</span>`).join('');
+  const dg=document.getElementById('dgrid');dg.innerHTML='';
+  w.days.forEach(d=>dg.appendChild(mkDay(d,currentWeek,false)));
+  const wg=document.getElementById('wgrid');wg.innerHTML='';
+  [w.sat,w.sun].forEach(d=>wg.appendChild(mkDay(d,currentWeek,true)));
+  updateHeader();
+}
+function prevW(){if(currentWeek>0){currentWeek--;renderWeek();}}
+function nextW(){if(currentWeek<WEEKS.length-1){currentWeek++;renderWeek();}}
+
+// ── GRADE TRACKER ─────────────────────────────────────────────────────────────
+
+const TODAY=new Date().toISOString().slice(0,10);
+
+function renderTracker(){
+  document.getElementById('af-d').value=document.getElementById('af-d').value||TODAY;
+  const byS={};
+  attempts.forEach(a=>{
+    if(!byS[a.subj])byS[a.subj]={got:0,max:0,n:0};
+    byS[a.subj].got+=a.got;byS[a.subj].max+=a.max;byS[a.subj].n++;
+  });
+  const ss=document.getElementById('ss-grid');ss.innerHTML='';
+  Object.keys(byS).sort().forEach(s=>{
+    const d=byS[s],pct=Math.round(d.got/d.max*100),gr=gradeFromPct(pct),warn=pct<75;
+    ss.innerHTML+=`<div class="ss-card"><div class="ss-name">${s}${warn?'<span class="warn-b">Gap</span>':''}</div><div class="ss-bar-w"><div class="ss-bar" style="width:${pct}%;background:${barColor(pct)}"></div></div><div class="ss-info">${pct}% avg &nbsp;·&nbsp; <span class="grd ${gr.c}">Grade ${gr.g}</span> &nbsp;·&nbsp; ${d.n} attempt${d.n!==1?'s':''}</div></div>`;
+  });
+  const tg=attempts.reduce((a,x)=>a+x.got,0);
+  const tm=attempts.reduce((a,x)=>a+x.max,0);
+  const op=tm>0?Math.round(tg/tm*100):0;
+  const og=tm>0?gradeFromPct(op):null;
+  const gaps=Object.entries(byS).filter(([,d])=>Math.round(d.got/d.max*100)<75).length;
+  document.getElementById('gt-top').innerHTML=`
+    <div class="gt-stat"><div class="gt-n">${attempts.length}</div><div class="gt-l">Attempts</div></div>
+    <div class="gt-stat"><div class="gt-n">${op}%</div><div class="gt-l">Overall avg</div>${og?`<span class="grd ${og.c}">Grade ${og.g}</span>`:''}</div>
+    <div class="gt-stat"><div class="gt-n" style="color:${gaps>0?'#E24B4A':'#1D9E75'}">${gaps}</div><div class="gt-l">Subjects below 75%</div></div>
+    <div class="gt-stat"><div class="gt-n">${Object.keys(byS).length}</div><div class="gt-l">Subjects tracked</div></div>`;
+  const tbody=document.getElementById('gt-body');
+  const empty=document.getElementById('gt-empty');
+  tbody.innerHTML='';
+  if(!attempts.length){empty.style.display='block';return;}
+  empty.style.display='none';
+  [...attempts].reverse().forEach((a,ri)=>{
+    const i=attempts.length-1-ri;
+    const pct=Math.round(a.got/a.max*100);const gr=gradeFromPct(pct);
+    const row=document.createElement('tr');
+    row.innerHTML=`<td>${a.date}</td><td>${a.subj}</td><td>${a.topic}</td><td>${a.got}/${a.max}</td><td>${pct}%</td><td><span class="grd ${gr.c}">Grade ${gr.g}</span></td><td style="color:var(--mu);font-size:11px">${a.notes||'—'}</td><td><button class="del-b" onclick="delAtt(${i})">&#215;</button></td>`;
+    tbody.appendChild(row);
+  });
+  updateHeader();
+}
+
+function addAtt(){
+  const subj=document.getElementById('af-s').value;
+  const topic=document.getElementById('af-tp').value.trim();
+  const got=parseInt(document.getElementById('af-g').value);
+  const max=parseInt(document.getElementById('af-m').value);
+  const date=document.getElementById('af-d').value||TODAY;
+  const notes=document.getElementById('af-n').value.trim();
+  if(!subj||!topic||isNaN(got)||isNaN(max)||max<1){alert('Please fill in subject, topic, marks scored and marks available.');return;}
+  if(got>max){alert('Marks scored cannot exceed marks available.');return;}
+  attempts.push({subj,topic,got,max,date,notes});saveAttempts();
+  document.getElementById('af-tp').value='';document.getElementById('af-g').value='';
+  document.getElementById('af-m').value='';document.getElementById('af-n').value='';
+  renderTracker();
+}
+
+function delAtt(i){
+  if(!confirm('Remove this attempt?'))return;
+  attempts.splice(i,1);saveAttempts();renderTracker();
+}
+
+// ── GAP ANALYSIS ──────────────────────────────────────────────────────────────
+
+function buildGap(){
+  const el=document.getElementById('gap-c');
+  GAP_DATA.forEach((s,si)=>{
+    const div=document.createElement('div');div.className='gsub';
+    let h=`<div class="gsn">${s.name}</div>`;
+    s.topics.forEach((t,ti)=>{
+      const k=`${si}-${ti}`,cur=gapR[k]||'';
+      h+=`<div class="trow"><span class="tn">${t}</span><div class="cbs">
+        <button class="cb${cur==='strong'?' strong':''}" onclick="rate('${k}','strong',this)">Confident</button>
+        <button class="cb${cur==='ok'?' ok':''}" onclick="rate('${k}','ok',this)">Shaky</button>
+        <button class="cb${cur==='weak'?' weak':''}" onclick="rate('${k}','weak',this)">Weak</button>
+      </div></div>`;
+    });
+    div.innerHTML=h;el.appendChild(div);
+  });
+  updateGapOut();
+}
+
+function rate(k,lv,btn){
+  gapR[k]=lv;saveGap();
+  btn.parentElement.querySelectorAll('.cb').forEach(b=>b.className='cb');
+  btn.classList.add(lv);updateGapOut();
+}
+
+function updateGapOut(){
+  const weak=[],ok=[];
+  GAP_DATA.forEach((s,si)=>{
+    s.topics.forEach((t,ti)=>{
+      const v=gapR[`${si}-${ti}`];
+      const l=`<strong>${s.name.split(' (')[0]}</strong>: ${t}`;
+      if(v==='weak')weak.push(l);else if(v==='ok')ok.push(l);
+    });
+  });
+  const el=document.getElementById('gap-out');
+  if(!weak.length&&!ok.length){el.innerHTML='<p style="font-size:12px;color:var(--hi)">Rate topics above to build your priority list.</p>';return;}
+  let h='';
+  if(weak.length){h+=`<div class="gap-rt" style="color:#991b1b">Weak — revise first (${weak.length} topics)</div>`;weak.forEach(w=>h+=`<div class="gi gi-w">— ${w}</div>`);}
+  if(ok.length){h+=`<div class="gap-rt" style="color:var(--hum-t);margin-top:10px">Shaky — revise after weak (${ok.length} topics)</div>`;ok.forEach(w=>h+=`<div class="gi gi-o">— ${w}</div>`);}
+  el.innerHTML=h;
+}
+
+// ── SUBJECTS ──────────────────────────────────────────────────────────────────
+
+function buildSubjects(){
+  const g=document.getElementById('sg');
+  SUBJECTS_DATA.forEach(s=>{
+    const c=document.createElement('div');c.className='sc';
+    c.innerHTML=`<div class="sch"><div class="sct">${s.name}</div><span class="badge ${s.bl}">${s.badge}</span><span class="badge bb">${s.board}</span></div>
+      <div class="ssl">Grade 9 focus</div>
+      ${s.g9.map(r=>`<div class="sr"><div class="sd" style="background:${s.color}"></div><div class="st">${r}</div></div>`).join('')}
+      <div class="stip">${s.tip}</div>`;
+    g.appendChild(c);
+  });
+}
+
+// ── CT ────────────────────────────────────────────────────────────────────────
+
+function buildCT(){
+  const g=document.getElementById('ctg');
+  CT_DATA.forEach(f=>{
+    const c=document.createElement('div');c.className='ctc';
+    c.innerHTML=`<div class="ctt">${f.title}</div><div class="cts">${f.sub}</div>
+      ${f.steps.map(s=>`<div class="ctr"><div class="ctl">${s.l}</div><div class="ctb"><strong>${s.t}</strong> — ${s.d}</div></div>`).join('')}
+      <div class="ctn">${f.note}</div>`;
+    g.appendChild(c);
+  });
+}
+
+// ── RESOURCES ─────────────────────────────────────────────────────────────────
+
+function buildResources(){
+  const g=document.getElementById('rg');
+  RESOURCES_DATA.forEach(r=>{
+    const c=document.createElement('div');c.className='rc';
+    let h=`<div class="rsj" style="color:${r.col}">${r.subj}</div>`;
+    r.items.forEach(i=>{
+      h+=`<div class="ri">
+        <div class="ri-name"><a href="${i.url}" target="_blank" rel="noopener">${i.n} ↗</a></div>
+        <div class="ri-desc">${i.desc}</div>
+        <div class="ri-tags">${i.tags.map(t=>{
+          const cls=t==='YouTube'?'rt-yt':t==='Free'?'rt-free':t==='App'?'rt-app':t==='Subscription'||t==='Free*'||t==='Paid'?'rt-paid':'rt-web';
+          return`<span class="rtag ${cls}">${t}</span>`;
+        }).join('')}</div>
+      </div>`;
+    });
+    c.innerHTML=h;g.appendChild(c);
+  });
+}
+
+// ── TIPS ──────────────────────────────────────────────────────────────────────
+
+function buildTips(){
+  const g=document.getElementById('tg');
+  TIPS_DATA.forEach(t=>{
+    const c=document.createElement('div');c.className='tc';
+    c.innerHTML=`<div class="tn2">${t.n}</div><div class="tt">${t.t}</div><div class="tb">${t.b}</div>`;
+    g.appendChild(c);
+  });
+}
+
+// ── PROMPT ────────────────────────────────────────────────────────────────────
+
+function buildPrompt(){document.getElementById('prompt-txt').textContent=PROMPT_TEXT;}
+
+function copyPrompt(){
+  navigator.clipboard.writeText(PROMPT_TEXT).then(()=>{
+    const b=document.getElementById('copy-btn');
+    b.textContent='Copied!';b.classList.add('copied');
+    setTimeout(()=>{b.textContent='Copy setup prompt to clipboard';b.classList.remove('copied');},2500);
+  });
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+
+document.getElementById('af-d').value=TODAY;
+renderWeek();renderTracker();buildGap();buildSubjects();buildCT();buildResources();buildTips();buildPrompt();updateHeader();
+</script>
+</body>
+</html>
